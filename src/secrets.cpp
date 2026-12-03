@@ -51,10 +51,11 @@
 // MQTT_SERVER se define desde add_env_defines.py
 // Si no está definido, usar valor por defecto vacío
 #ifndef MQTT_SERVER
-#define MQTT_SERVER ""
+#define MQTT_SERVER "mqttaws.mooo.com"
 #endif
-#ifndef MQTT_PORT
-#define MQTT_PORT 8883                            ///< Puerto seguro (TLS)
+#if (MQTT_PORT + 0) == 0
+#undef MQTT_PORT
+#define MQTT_PORT 8883
 #endif
 #ifndef MQTT_USER
 #define MQTT_USER "alvaro"                        ///< Usuario MQTT (definir vía .env)

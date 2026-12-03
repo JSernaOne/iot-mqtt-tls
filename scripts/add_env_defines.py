@@ -22,7 +22,8 @@ for nombre, tipo in OPCIONALES.items():
         try:
             int(valor)
         except ValueError:
-            print(f"[add_env_defines] {nombre}='{valor}' no es un numero; se ignora")
+            print(
+                f"[add_env_defines] {nombre}='{valor}' no es un numero; se ignora")
             continue
         env.Append(CPPDEFINES=[(nombre, valor)])
     else:
